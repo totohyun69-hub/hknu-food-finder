@@ -206,6 +206,22 @@ const userDisplayName = document.getElementById("user-display-name");
 
 // 초기화
 document.addEventListener("DOMContentLoaded", () => {
+  // 다크모드 초기화
+  const btnThemeToggle = document.getElementById("btn-theme-toggle");
+  const savedTheme = localStorage.getItem("hknu_food_theme");
+  if (savedTheme === "dark") {
+    document.body.classList.add("dark-mode");
+    if (btnThemeToggle) btnThemeToggle.textContent = "☀️";
+  }
+
+  if (btnThemeToggle) {
+    btnThemeToggle.addEventListener("click", () => {
+      const isDark = document.body.classList.toggle("dark-mode");
+      btnThemeToggle.textContent = isDark ? "☀️" : "🌙";
+      localStorage.setItem("hknu_food_theme", isDark ? "dark" : "light");
+    });
+  }
+
   updateUserUI();
   renderRestaurants();
   setupEventListeners();

@@ -544,20 +544,57 @@ body {
   text-decoration: underline;
 }
 
-/* 결과 없음 */
-.no-results {
-  grid-column: 1 / -1;
-  text-align: center;
-  padding: 4rem 1rem;
-  background-color: white;
-  border-radius: var(--radius-md);
-  color: var(--text-muted);
+/* 다크모드 변수 */
+body.dark-mode {
+  --bg-color: #0f172a;
+  --card-bg: #1e293b;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border-color: #334155;
 }
 
-.no-results p {
-  font-size: 1.1rem;
-  margin-bottom: 0.5rem;
+body.dark-mode .card,
+body.dark-mode .controls,
+body.dark-mode .modal__content,
+body.dark-mode .no-results {
+  background-color: var(--card-bg);
+  border-color: var(--border-color);
 }
+
+body.dark-mode .card__cat {
+  background-color: #1e3a8a;
+  color: #bfdbfe;
+}
+
+body.dark-mode .card__menu {
+  background-color: #0f172a;
+}
+
+body.dark-mode .card__menu-items {
+  color: #cbd5e1;
+}
+
+body.dark-mode .search-bar input {
+  background-color: #0f172a;
+  color: white;
+  border-color: #334155;
+}
+
+body.dark-mode .cat-btn {
+  background-color: #334155;
+  color: #e2e8f0;
+}
+
+body.dark-mode .cat-btn.active {
+  background-color: var(--primary-color);
+}
+
+body.dark-mode .form-group input {
+  background-color: #0f172a;
+  color: white;
+  border-color: #334155;
+}
+
 
 /* 푸터 */
 .footer {
